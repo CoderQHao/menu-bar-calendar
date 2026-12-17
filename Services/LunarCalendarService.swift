@@ -100,23 +100,28 @@ final class LunarCalendarService {
         return Self.commonGregorianFestivals["\(month)-\(day)"]
     }
 
-    private func solarTerm(for date: Date) -> String? {
+    func solarTerm(for date: Date) -> String? {
         let components = gregorianCalendar.dateComponents([.year, .month, .day], from: date)
         guard let year = components.year, let month = components.month, let day = components.day else {
             return nil
         }
 
-        if month == 4, day == qingmingDay(for: year) {
-            return "清明"
+        let index = month - 1
+        let names = Self.solarTermNames[index]
+        let days = Self.solarTermDays[year]?[index] ?? approximateSolarTermDays(year: year, month: month)
+        switch day {
+        case days.first: return names.first
+        case days.second: return names.second
+        default: return nil
         }
-
-        return Self.solarTerms["\(month)-\(day)"]
     }
 
-    private func qingmingDay(for year: Int) -> Int {
-        // Qingming shifts between Apr 4-5; this common approximation is enough for display labels.
+    // Keep the previous estimates for years without a published table in the app.
+    private func approximateSolarTermDays(year: Int, month: Int) -> (first: Int, second: Int) {
+        guard month == 4 else { return Self.defaultSolarTermDays[month - 1] }
         let yearInCentury = year % 100
-        return Int(Double(yearInCentury) * 0.2422 + 4.81) - Int(Double(yearInCentury) / 4)
+        let qingming = Int(Double(yearInCentury) * 0.2422 + 4.81) - yearInCentury / 4
+        return (qingming, 20)
     }
 
     private func weekOfMonth(forDay day: Int) -> Int {
@@ -169,19 +174,27 @@ final class LunarCalendarService {
         "12-25": "圣诞节"
     ]
 
-    // MVP 先用静态表覆盖常见节气展示，后续可替换为高精度算法。
-    private static let solarTerms: [String: String] = [
-        "2-4": "立春", "2-19": "雨水",
-        "3-5": "惊蛰", "3-20": "春分",
-        "4-20": "谷雨",
-        "5-5": "立夏", "5-21": "小满",
-        "6-5": "芒种", "6-21": "夏至",
-        "7-7": "小暑", "7-22": "大暑",
-        "8-7": "立秋", "8-23": "处暑",
-        "9-7": "白露", "9-23": "秋分",
-        "10-8": "寒露", "10-23": "霜降",
-        "11-7": "立冬", "11-22": "小雪",
-        "12-7": "大雪", "12-21": "冬至",
-        "1-5": "小寒", "1-20": "大寒"
+    private static let solarTermNames: [(first: String, second: String)] = [
+        ("小寒", "大寒"), ("立春", "雨水"), ("惊蛰", "春分"), ("清明", "谷雨"),
+        ("立夏", "小满"), ("芒种", "夏至"), ("小暑", "大暑"), ("立秋", "处暑"),
+        ("白露", "秋分"), ("寒露", "霜降"), ("立冬", "小雪"), ("大雪", "冬至")
+    ]
+
+    // 香港天文台公历与农历日期对照表，按公历月份列出两个节气的日号。
+    // https://www.hko.gov.hk/sc/gts/time/conversion.htm
+    private static let solarTermDays: [Int: [(first: Int, second: Int)]] = [
+        2026: [
+            (5, 20), (4, 18), (5, 20), (5, 20), (5, 21), (5, 21),
+            (7, 23), (7, 23), (7, 23), (8, 23), (7, 22), (7, 22)
+        ],
+        2027: [
+            (5, 20), (4, 19), (6, 21), (5, 20), (6, 21), (6, 21),
+            (7, 23), (8, 23), (8, 23), (8, 23), (7, 22), (7, 22)
+        ]
+    ]
+
+    private static let defaultSolarTermDays = [
+        (5, 20), (4, 19), (5, 20), (5, 20), (5, 21), (5, 21),
+        (7, 22), (7, 23), (7, 23), (8, 23), (7, 22), (7, 21)
     ]
 }
