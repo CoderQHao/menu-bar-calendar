@@ -29,6 +29,8 @@
 		A00000000000000000000113 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000213 /* SettingsView.swift */; };
 		A00000000000000000000114 /* UpdateService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000216 /* UpdateService.swift */; };
 		A00000000000000000000115 /* 2027.json in Resources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000217 /* 2027.json */; };
+		A00000000000000000000116 /* Tyme4Swift in Frameworks */ = {isa = PBXBuildFile; productRef = A00000000000000000000301 /* Tyme4Swift */; };
+		A00000000000000000000117 /* Tyme4Swift-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000218 /* Tyme4Swift-LICENSE.txt */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -57,6 +59,7 @@
 		A00000000000000000000215 /* MenuBarCalendar.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MenuBarCalendar.entitlements; sourceTree = "<group>"; };
 		A00000000000000000000216 /* UpdateService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateService.swift; sourceTree = "<group>"; };
 		A00000000000000000000217 /* 2027.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = 2027.json; sourceTree = "<group>"; };
+		A00000000000000000000218 /* Tyme4Swift-LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "Tyme4Swift-LICENSE.txt"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -64,6 +67,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A00000000000000000000116 /* Tyme4Swift in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -169,6 +173,7 @@
 			children = (
 				A0000000000000000000020F /* 2026.json */,
 				A00000000000000000000217 /* 2027.json */,
+				A00000000000000000000218 /* Tyme4Swift-LICENSE.txt */,
 			);
 			path = Resources;
 			sourceTree = SOURCE_ROOT;
@@ -189,6 +194,9 @@
 			dependencies = (
 			);
 			name = MenuBarCalendar;
+			packageProductDependencies = (
+				A00000000000000000000301 /* Tyme4Swift */,
+			);
 			productName = MenuBarCalendar;
 			productReference = A000000000000000000001F0 /* 今历.app */;
 			productType = "com.apple.product-type.application";
@@ -218,6 +226,9 @@
 				"zh-Hans",
 			);
 			mainGroup = A00000000000000000000020;
+			packageReferences = (
+				A00000000000000000000300 /* XCRemoteSwiftPackageReference "tyme4swift" */,
+			);
 			productRefGroup = A00000000000000000000023 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -235,6 +246,7 @@
 				A00000000000000000000111 /* Assets.xcassets in Resources */,
 				A0000000000000000000010F /* 2026.json in Resources */,
 				A00000000000000000000115 /* 2027.json in Resources */,
+				A00000000000000000000117 /* Tyme4Swift-LICENSE.txt in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -277,7 +289,7 @@
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = SupportingFiles/MenuBarCalendar.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 10;
+				CURRENT_PROJECT_VERSION = 11;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -285,7 +297,7 @@
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = SupportingFiles/Info.plist;
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
-				MARKETING_VERSION = 0.0.10;
+				MARKETING_VERSION = 0.0.11;
 				PRODUCT_BUNDLE_IDENTIFIER = com.example.MenuBarCalendar;
 				PRODUCT_NAME = "今历";
 				SDKROOT = macosx;
@@ -302,7 +314,7 @@
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = SupportingFiles/MenuBarCalendar.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 10;
+				CURRENT_PROJECT_VERSION = 11;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -310,7 +322,7 @@
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = SupportingFiles/Info.plist;
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
-				MARKETING_VERSION = 0.0.10;
+				MARKETING_VERSION = 0.0.11;
 				PRODUCT_BUNDLE_IDENTIFIER = com.example.MenuBarCalendar;
 				PRODUCT_NAME = "今历";
 				SDKROOT = macosx;
@@ -368,6 +380,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		A00000000000000000000300 /* XCRemoteSwiftPackageReference "tyme4swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/6tail/tyme4swift.git";
+			requirement = {
+				kind = exactVersion;
+				version = 1.5.2;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		A00000000000000000000301 /* Tyme4Swift */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A00000000000000000000300 /* XCRemoteSwiftPackageReference "tyme4swift" */;
+			productName = Tyme4Swift;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = A00000000000000000000001 /* Project object */;
 }

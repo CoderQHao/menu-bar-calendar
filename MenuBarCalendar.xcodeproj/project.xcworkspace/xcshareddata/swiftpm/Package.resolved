@@ -1,0 +1,15 @@
+{
+  "originHash" : "795f4fc6dfd67cc859625befad2c77793243e2c37d627ea47f37a8a28c5cc907",
+  "pins" : [
+    {
+      "identity" : "tyme4swift",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/6tail/tyme4swift.git",
+      "state" : {
+        "revision" : "7c8760217d0d6d772a1e5304fd41fb6d64dbd055",
+        "version" : "1.5.2"
+      }
+    }
+  ],
+  "version" : 3
+}

@@ -13,9 +13,13 @@ let package = Package(
             targets: ["MenuBarCalendar"]
         )
     ],
+    dependencies: [
+        .package(url: "https://github.com/6tail/tyme4swift.git", exact: "1.5.2")
+    ],
     targets: [
         .executableTarget(
             name: "MenuBarCalendar",
+            dependencies: [.product(name: "Tyme4Swift", package: "tyme4swift")],
             path: ".",
             exclude: [
                 ".build",

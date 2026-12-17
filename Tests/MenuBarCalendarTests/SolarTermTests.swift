@@ -57,9 +57,37 @@ struct SolarTermTests {
         #expect(solstice.map(\.solarDay) == [22])
     }
 
+    // 覆盖历史历日、接近午夜的交节时刻和未内置节假日数据的年份。
+    @Test(arguments: [
+        (1901, 1, 6, "小寒"),
+        (1917, 12, 7, "大雪"),
+        (1979, 1, 21, "大寒"),
+        (2014, 3, 6, "惊蛰"),
+        (2021, 12, 21, "冬至"),
+        (2028, 4, 4, "清明"),
+        (2029, 2, 3, "立春"),
+        (2051, 3, 20, "春分"),
+        (2083, 2, 3, "立春"),
+        (2084, 3, 19, "春分"),
+        (2100, 12, 22, "冬至")
+    ])
+    func matchesPublishedDay(year: Int, month: Int, day: Int, name: String) throws {
+        let lunar = LunarCalendarService()
+        let date = try #require(calendar.date(from: DateComponents(year: year, month: month, day: day)))
+        let previous = try #require(calendar.date(byAdding: .day, value: -1, to: date))
+        let next = try #require(calendar.date(byAdding: .day, value: 1, to: date))
+        #expect(lunar.solarTerm(for: previous) == nil)
+        #expect(lunar.solarTerm(for: date) == name)
+        #expect(lunar.solarTerm(for: next) == nil)
+    }
+
     @Test
-    func keepsQingmingEstimateOutsidePublishedYears() throws {
-        let date = try #require(calendar.date(from: DateComponents(year: 2028, month: 4, day: 4)))
-        #expect(LunarCalendarService().solarTerm(for: date) == "清明")
+    func looksUpTermsAcrossYearBoundary() throws {
+        let lunar = LunarCalendarService()
+        let december = try #require(calendar.date(from: DateComponents(year: 2027, month: 12, day: 22)))
+        let january = try #require(calendar.date(from: DateComponents(year: 2028, month: 1, day: 6)))
+        #expect(lunar.solarTerm(for: december) == "冬至")
+        #expect(lunar.solarTerm(for: january) == "小寒")
+        #expect(lunar.solarTerm(for: december) == "冬至")
     }
 }

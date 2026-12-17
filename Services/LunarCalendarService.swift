@@ -6,11 +6,13 @@
 //
 
 import Foundation
+import Tyme4Swift
 
 /// Produces the small secondary label under each day, preferring holidays over lunar labels.
 final class LunarCalendarService {
     private let lunarCalendar = Calendar(identifier: .chinese)
     private let gregorianCalendar = Calendar(identifier: .gregorian)
+    private var solarTermsByYear: [Int: [Int: String]] = [:]
 
     func secondaryText(for date: Date, holidayName: String?) -> String {
         if let holidayName, shouldDisplayHolidayName(holidayName, on: date) {
@@ -101,27 +103,31 @@ final class LunarCalendarService {
     }
 
     func solarTerm(for date: Date) -> String? {
-        let components = gregorianCalendar.dateComponents([.year, .month, .day], from: date)
-        guard let year = components.year, let month = components.month, let day = components.day else {
+        let components = gregorianCalendar.dateComponents([.era, .year, .month, .day], from: date)
+        guard components.era == 1, let year = components.year, (1...9999).contains(year),
+              let month = components.month, let day = components.day else {
             return nil
         }
 
-        let index = month - 1
-        let names = Self.solarTermNames[index]
-        let days = Self.solarTermDays[year]?[index] ?? approximateSolarTermDays(year: year, month: month)
-        switch day {
-        case days.first: return names.first
-        case days.second: return names.second
-        default: return nil
+        if solarTermsByYear[year] == nil {
+            solarTermsByYear[year] = calculateSolarTerms(for: year)
         }
+        return solarTermsByYear[year]?[month * 100 + day]
     }
 
-    // Keep the previous estimates for years without a published table in the app.
-    private func approximateSolarTermDays(year: Int, month: Int) -> (first: Int, second: Int) {
-        guard month == 4 else { return Self.defaultSolarTermDays[month - 1] }
-        let yearInCentury = year % 100
-        let qingming = Int(Double(yearInCentury) * 0.2422 + 4.81) - yearInCentury / 4
-        return (qingming, 20)
+    private func calculateSolarTerms(for year: Int) -> [Int: String] {
+        var terms: [Int: String] = [:]
+        // Tyme 的索引 0 是上年冬至，1...24 是当年小寒至冬至。直接使用历日，避免再次转换时区。
+        for index in 1...24 {
+            let term = SolarTerm.fromIndex(year, index)
+            let date = term.getSolarDay()
+            let name = term.getName()
+            // 1979 年大寒的计算时刻在午夜前约 4 秒，沿用香港天文台公布的历日。
+            // https://www.hko.gov.hk/tc/gts/time/calendar/pdf/files/1979.pdf
+            let day = year == 1979 && name == "大寒" ? 21 : date.day
+            terms[date.month * 100 + day] = name
+        }
+        return terms
     }
 
     private func weekOfMonth(forDay day: Int) -> Int {
@@ -172,29 +178,5 @@ final class LunarCalendarService {
         "9-10": "教师节",
         "12-24": "平安夜",
         "12-25": "圣诞节"
-    ]
-
-    private static let solarTermNames: [(first: String, second: String)] = [
-        ("小寒", "大寒"), ("立春", "雨水"), ("惊蛰", "春分"), ("清明", "谷雨"),
-        ("立夏", "小满"), ("芒种", "夏至"), ("小暑", "大暑"), ("立秋", "处暑"),
-        ("白露", "秋分"), ("寒露", "霜降"), ("立冬", "小雪"), ("大雪", "冬至")
-    ]
-
-    // 香港天文台公历与农历日期对照表，按公历月份列出两个节气的日号。
-    // https://www.hko.gov.hk/sc/gts/time/conversion.htm
-    private static let solarTermDays: [Int: [(first: Int, second: Int)]] = [
-        2026: [
-            (5, 20), (4, 18), (5, 20), (5, 20), (5, 21), (5, 21),
-            (7, 23), (7, 23), (7, 23), (8, 23), (7, 22), (7, 22)
-        ],
-        2027: [
-            (5, 20), (4, 19), (6, 21), (5, 20), (6, 21), (6, 21),
-            (7, 23), (8, 23), (8, 23), (8, 23), (7, 22), (7, 22)
-        ]
-    ]
-
-    private static let defaultSolarTermDays = [
-        (5, 20), (4, 19), (5, 20), (5, 20), (5, 21), (5, 21),
-        (7, 22), (7, 23), (7, 23), (8, 23), (7, 22), (7, 21)
     ]
 }
